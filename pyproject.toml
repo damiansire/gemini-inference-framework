@@ -59,7 +59,9 @@ line-length = 100
 # Bugbear (B), comprehensions (C4), pycodestyle (E/W), pyflakes (F),
 # flake8-bandit (S, seguridad: relevante por las API keys de Gemini),
 # isort (I), simplify (SIM), pyupgrade (UP).
-extend-select = ["B", "C4", "E", "F", "S", "I", "SIM", "UP", "W"]
+# `select` and not `extend-select`: the set ruff turns on by default grew between 0.15 and
+# 0.17, and with `extend-select` a version bump changes which rules this repo follows.
+select = ["B", "C4", "E", "F", "S", "I", "SIM", "UP", "W"]
 
 [tool.ruff.lint.per-file-ignores]
 # En tests se permiten asserts (S101) y datos "hardcodeados" de fixtures.
