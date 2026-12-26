@@ -22,6 +22,19 @@ import os
 from typing import Any, Protocol, runtime_checkable
 
 from google import genai
+from google.genai import types
+
+# The preview models of the benchmark were recorded on v1beta. Since google-genai 3.0 the
+# default is v1, which does not serve every preview model, so the version is explicit.
+GEMINI_API_VERSION = "v1beta"
+
+
+def create_client() -> genai.Client:
+    """Single place where a Gemini client is built, for the runners and for the warmup."""
+    return genai.Client(
+        api_key=os.environ.get("GOOGLE_API_KEY"),
+        http_options=types.HttpOptions(api_version=GEMINI_API_VERSION),
+    )
 
 
 @runtime_checkable
@@ -53,8 +66,7 @@ class GeminiProvider:
 
     def _get_client(self) -> genai.Client:
         if self._client is None:
-            api_key = os.environ.get("GOOGLE_API_KEY")
-            self._client = genai.Client(api_key=api_key)
+            self._client = create_client()
         return self._client
 
     async def generate_content(self, *, model: str, contents: Any, config: Any) -> Any:

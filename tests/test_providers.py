@@ -16,10 +16,16 @@ import asyncio
 import pytest
 
 from prompts import TEST_WORDS
+from strategies import providers
 from strategies.monolithic.runner import run_monolithic_schema
 from strategies.output_validation import FULL_LEVELS, validate_dictionary_output
-from strategies.providers import InferenceProvider
-from strategies.utils import get_provider, reset_inference_semaphore, set_provider
+from strategies.providers import GeminiProvider, InferenceProvider
+from strategies.utils import (
+    _create_client,
+    get_provider,
+    reset_inference_semaphore,
+    set_provider,
+)
 
 
 class _FakeUsage:
@@ -107,3 +113,23 @@ def test_strategy_corre_end_to_end_contra_un_segundo_backend_mock():
 
     validation = validate_dictionary_output(result["text_output"], expected_levels=FULL_LEVELS)
     assert validation["ok"], validation["errors"]
+
+
+@pytest.mark.parametrize(
+    "build_client",
+    [lambda: GeminiProvider()._get_client(), _create_client],
+    ids=["runners", "warmup"],
+)
+def test_every_gemini_client_asks_for_the_api_version_of_the_recorded_runs(
+    monkeypatch, build_client
+):
+    """Since google-genai 3.0 a client without a version talks to v1, which does not serve
+    every preview model. No other test builds a real client, so only this one would notice."""
+    built_with = {}
+    monkeypatch.setattr(providers.genai, "Client", lambda **kwargs: built_with.update(kwargs))
+    monkeypatch.setenv("GOOGLE_API_KEY", "placeholder")
+
+    build_client()
+
+    assert built_with["api_key"] == "placeholder"
+    assert built_with["http_options"].api_version == "v1beta"
