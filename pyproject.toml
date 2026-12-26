@@ -7,7 +7,7 @@ name = "gemini-inference-framework"
 version = "0.1.0"
 description = "Framework de benchmarking e inferencia para estrategias multi-etapa sobre Gemini."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Damian Sire", email = "damiansire@gmail.com" }]
 keywords = ["gemini", "llm", "inference", "benchmarking"]

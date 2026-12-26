@@ -10,7 +10,7 @@ Empirical benchmark and mitigation suite for the Gemini "reasoning explosion" on
 
 [![Dashboard deploy](https://github.com/damiansire/gemini-inference-framework/actions/workflows/deploy.yml/badge.svg)](https://github.com/damiansire/gemini-inference-framework/actions/workflows/deploy.yml)
 [![Live dashboard](https://img.shields.io/badge/live-dashboard-blue)](https://damiansire.github.io/gemini-inference-framework/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Live benchmark dashboard:** <https://damiansire.github.io/gemini-inference-framework/>
@@ -345,7 +345,7 @@ load. Results are saved to `benchmark_results/concurrency_load_data.json`.
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.11+
 - `google-genai` SDK
 - `python-dotenv`
 - Google API Key with Gemini access (in `.env`)
