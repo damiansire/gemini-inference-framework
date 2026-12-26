@@ -169,9 +169,9 @@ In **this monolithic prompt**, `thinking_level=LOW` produced the fastest results
 
 ```bash
 # 1. Create the virtualenv and install dependencies (pyproject.toml declares
-#    the ranges; requirements.lock pins the exact versions CI runs with)
+#    the ranges; requirements-lock.txt pins the exact versions CI runs with)
 python -m venv venv
-./venv/bin/pip install -e . -c requirements.lock
+./venv/bin/pip install -e . -c requirements-lock.txt
 
 # Then copy .env.template to .env and set GOOGLE_API_KEY.
 
