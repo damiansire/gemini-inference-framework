@@ -3,12 +3,17 @@
 # (rangos); este archivo fija CON QUE VERSION corre CI, para que "benchmark
 # reproducible" tambien aplique al entorno, no solo a las fixtures.
 #
-# Uso (el mismo que hace CI): pip install -e .[dev] -c requirements.lock
+# Uso (el mismo que hace CI): pip install -e .[dev] -c requirements-lock.txt
 #
 # Regenerar (venv limpio, mismo Python 3.12 que CI):
 #   python -m venv .lockenv && .lockenv/Scripts/pip install -e .[dev]
-#   .lockenv/Scripts/pip freeze --exclude gemini-inference-framework > requirements.lock
-#   (reponer este header a mano y borrar .lockenv)
+#   .lockenv/Scripts/pip freeze --exclude gemini-inference-framework > requirements-lock.txt
+#   (reponer este header a mano, quitar pydantic_core y borrar .lockenv)
+#
+# The name ends in .txt because Dependabot only looks for pins in .txt and .in files:
+# with any other name these get neither updates nor security alerts.
+# pydantic_core is left out on purpose: each pydantic asks for one exact version of it,
+# so pydantic already fixes it, and two pins would be bumped apart and stop installing.
 annotated-types==0.7.0
 anyio==4.14.2
 certifi==2026.11.20
@@ -30,7 +35,6 @@ pyasn1==0.6.5
 pyasn1_modules==0.4.2
 pycparser==3.0
 pydantic==2.13.4
-pydantic_core==2.46.4
 Pygments==2.20.0
 pytest==9.1.1
 pytest-randomly==4.1.0

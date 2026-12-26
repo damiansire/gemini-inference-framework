@@ -18,7 +18,7 @@ dependencies = [
 
 # Herramientas de desarrollo/CI: pytest para la suite, ruff para lint+format,
 # pytest-randomly para el orden aleatorio de tests. Se instalan con
-# `pip install -e .[dev] -c requirements.lock` (lo que corre el gate de CI;
+# `pip install -e .[dev] -c requirements-lock.txt` (lo que corre el gate de CI;
 # el lockfile pinnea las versiones exactas para que el entorno sea reproducible).
 [project.optional-dependencies]
 dev = [

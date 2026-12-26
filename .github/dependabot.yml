@@ -1,0 +1,34 @@
+version: 2
+updates:
+  # What these pull requests change is requirements-lock.txt, the pins every workflow
+  # installs with `-c`. The ranges in pyproject.toml stay as they are while they
+  # accept the new version.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    versioning-strategy: increase-if-necessary
+    groups:
+      # The pins are one environment, so they are tested together. No majors: one that
+      # cannot go in yet would hold back the rest.
+      python-minor-patch:
+        update-types:
+          - minor
+          - patch
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
