@@ -10,9 +10,20 @@ updates:
     open-pull-requests-limit: 10
     versioning-strategy: increase-if-necessary
     groups:
+      # google-genai sets upper bounds for the other three, so they only install together.
+      # Apart from the rest, because those bounds can hold them back.
+      google-genai:
+        patterns:
+          - google-genai
+          - google-auth
+          - tenacity
+          - websockets
       # The pins are one environment, so they are tested together. No majors: one that
       # cannot go in yet would hold back the rest.
       python-minor-patch:
+        # Without this, Dependabot ranks a group above those that match by wildcard.
+        patterns:
+          - "*"
         update-types:
           - minor
           - patch
