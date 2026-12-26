@@ -2,10 +2,9 @@ import asyncio
 import os
 import time
 
-from google import genai
 from google.genai import errors as genai_errors
 
-from .providers import GeminiProvider, InferenceProvider
+from .providers import GeminiProvider, InferenceProvider, create_client
 
 FLASH_MODEL = "gemini-3-flash-preview"
 PRO_MODEL = "gemini-3.1-pro-preview"
@@ -235,8 +234,7 @@ def success_result_from_payload(payload, model=FLASH_MODEL, text_output=None, **
 
 def _create_client():
     """Cliente Gemini sincrono (solo para el warmup one-shot del orquestador)."""
-    api_key = os.environ.get("GOOGLE_API_KEY")
-    return genai.Client(api_key=api_key)
+    return create_client()
 
 
 def _extract_usage(usage):
