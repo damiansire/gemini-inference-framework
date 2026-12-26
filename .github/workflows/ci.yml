@@ -23,12 +23,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # cpython-312: el interprete con el que se desarrolla el repo (los .pyc son
       # cpython-312 y pyproject apunta target-version py310, pero se fija 3.12).
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip

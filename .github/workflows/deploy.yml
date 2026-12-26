@@ -24,7 +24,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # El dashboard es estático (no hay build). app.js carga el dataset con una
       # ruta relativa `../benchmark_results/…`, así que el sitio debe servir
       # `dashboard/` y `benchmark_results/` como hermanos. Una redirección en la
@@ -42,7 +42,7 @@ jobs:
             '<title>Gemini Inference Framework — Benchmark Dashboard</title>' \
             '</head><body><a href="./dashboard/">Go to the dashboard &rarr;</a></body></html>' \
             > _site/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -54,4 +54,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
