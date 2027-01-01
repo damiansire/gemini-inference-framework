@@ -15,7 +15,7 @@
 # pydantic_core and httpcore2 are left out on purpose: each pydantic and each httpx2 asks
 # for one exact version of its own, so that already fixes them, and two pins would be
 # bumped apart and stop installing.
-annotated-types==0.8.0
+annotated-types==0.9.0
 anyio==4.16.0
 certifi==2026.11.20
 cffi==2.1.1
@@ -26,7 +26,7 @@ distro==1.9.0
 google-auth==2.63.7
 google-genai==3.12.0
 h11==0.16.0
-httpx2==2.18.2
+httpx2==2.18.4
 idna==3.22
 iniconfig==2.3.1
 packaging==26.4
